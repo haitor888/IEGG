@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- ===== HEAD ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>独立承接Dive玩法 · 落地方案</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="overflow-x-hidden">
+  <!-- ===== HTML ===== -->
+  <!-- FILE:index.html -->
+  <!-- Navigation -->
+  <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 nav-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center">
+            <i class="fas fa-gamepad text-gray-900 text-sm"></i>
+          </div>
+          <span class="text-gray-900 font-bold text-lg hidden sm:block">Dive Landing Plan</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="#hero" class="nav-link active" data-section="hero">概览</a>
+          <a href="#team" class="nav-link" data-section="team">团队配置</a>
+          <a href="#strategy" class="nav-link" data-section="strategy">执行策略</a>
+          <a href="#ai-support" class="nav-link" data-section="ai-support">AI赋能</a>
+          <a href="#ai-matrix" class="nav-link" data-section="ai-matrix">能力矩阵</a>
+          <a href="#pipeline" class="nav-link" data-section="pipeline">研发流水线</a>
+          <a href="#timeline" class="nav-link" data-section="timeline">时间线</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden text-gray-700 hover:text-gray-900">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-t border-gray-200/50">
+      <div class="px-4 py-3 space-y-2">
+        <a href="#hero" class="block px-3 py-2 text-gray-700 hover:text-gray-900 rounded-lg">概览</a>
+        <a href="#team" class="block px-3 py-2 text-gray-700 hover:text-gray-900 rounded-lg">团队配置</a>
+        <a href="#strategy" class="block px-3 py-2 text-gray-700 hover:text-gray-900 rounded-lg">执行策略</a>
+        <a href="#ai-support" class="block px-3 py-2 text-gray-700 hover:text-gray-900 rounded-lg">AI赋能</a>
+        <a href="#ai-matrix" class="block px-3 py-2 text-gray-700 hover:text-gray-900 rounded-lg">能力矩阵</a>
+        <a href="#pipeline" class="block px-3 py-2 text-gray-700 hover:text-gray-900 rounded-lg">研发流水线</a>
+        <a href="#timeline" class="block px-3 py-2 text-gray-700 hover:text-gray-900 rounded-lg">时间线</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center relative pt-16">
+    <div class="absolute inset-0 hero-grid-bg"></div>
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center px-4 py-2 rounded-full border border-indigo-500/30 bg-indigo-500/5 mb-6">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse mr-2"></span>
+          <span class="text-indigo-600 text-sm font-medium">10 Chambers AI 合作规划</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+          独立承接<span class="text-gradient">Dive</span>玩法<br>落地方案
+        </h1>
+        <p class="text-gray-600 text-lg sm:text-xl max-w-2xl mx-auto">
+          合作制作 "Dives" · 完整玩法约1小时 · 1~3分钟玩法切片<br>
+          4人组队PVE · 水下室内洞穴探险 · 战斗 / 跑酷 / 解密<br>
+          <span class="text-gray-500 text-base">地图规模约 500m×500m ~ 1km×1km（参考GTFO/SotF）</span>
+        </p>
+        <div class="mt-6 max-w-3xl mx-auto text-left p-5 rounded-xl bg-gray-50 border border-gray-200">
+          <p class="text-gray-900 font-bold text-sm mb-3">🎮 核心玩法描述</p>
+          <p class="text-gray-700 text-sm leading-relaxed">
+            4人小队穿着潜水装备深入废弃地下设施（淹水洞穴/实验室/矿道），在极度黑暗的密闭空间中依靠手电筒照明，协作完成高强度PVE任务。完整一局约1小时（短期目标是1~3分钟加入AI生产管线的Dive玩法切片）。玩家需面对变异体的伏击与追杀，在水淹通道中管理氧气，在机关密布的设施中解谜求生。强调紧张氛围、团队配合与空间压迫感。
+          </p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="px-2 py-1 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs font-medium">恐怖生存</span>
+            <span class="px-2 py-1 rounded-md bg-blue-50 border border-blue-200 text-blue-700 text-xs font-medium">水下探险</span>
+            <span class="px-2 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-700 text-xs font-medium">4人Co-op</span>
+            <span class="px-2 py-1 rounded-md bg-purple-50 border border-purple-200 text-purple-700 text-xs font-medium">密闭空间</span>
+            <span class="px-2 py-1 rounded-md bg-green-50 border border-green-200 text-green-700 text-xs font-medium">短局高压PVE</span>
+          </div>
+        </div>
+      </div>
+      <!-- Key Metrics -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="metric-card">
+          <div class="text-3xl sm:text-4xl font-bold text-gray-900" data-count="8">0</div>
+          <div class="text-gray-600 text-sm mt-1">核心工种数</div>
+          <div class="metric-icon"><i class="fas fa-users"></i></div>
+        </div>
+        <div class="metric-card">
+          <div class="text-3xl sm:text-4xl font-bold text-cyan-400" data-count="35" data-suffix="%">0</div>
+          <div class="text-gray-600 text-sm mt-1">AI整体占比</div>
+          <div class="metric-icon"><i class="fas fa-robot"></i></div>
+        </div>
+        <div class="metric-card">
+          <div class="text-3xl sm:text-4xl font-bold text-amber-400" data-count="3" data-suffix="个月">0</div>
+          <div class="text-gray-600 text-sm mt-1">First Playable</div>
+          <div class="metric-icon"><i class="fas fa-calendar"></i></div>
+        </div>
+        <div class="metric-card">
+          <div class="text-3xl sm:text-4xl font-bold text-green-400" data-count="3">0</div>
+          <div class="text-gray-600 text-sm mt-1">职能线覆盖</div>
+          <div class="metric-icon"><i class="fas fa-layer-group"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <i class="fas fa-chevron-down text-gray-500 text-xl"></i>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-users-gear mr-2"></i>TEAM CONFIGURATION</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-4">核心团队工种配置</h2>
+        <p class="text-gray-600 mt-3 max-w-xl mx-auto">策划 + 美术 + 程序，各岗位深度集成AI提效工具</p>
+      </div>
+      <!-- Team Chart -->
+      <div id="team-chart-container" class="w-full h-[500px] sm:h-[600px] mt-12 fade-up"></div>
+      <!-- Team Detail Cards -->
+      <div class="mt-16 space-y-12">
+        <!-- 策划线 -->
+        <div class="fade-up">
+          <div class="flex items-center mb-6">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center mr-3">
+              <i class="fas fa-pen-ruler text-indigo-400"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">策划</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-indigo-600">关卡策划</span><span class="level-badge level-L4">L4</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> Dive玩法目标 / 场景设定</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 关卡布局 / 空间节奏(紧凑走廊↔开阔大厅交替) / 动线规划</div>
+              <div class="detail-row" style="margin-top:.4rem;padding:.5rem;background:rgba(99,102,241,.05);border-radius:.4rem;border:1px solid rgba(99,102,241,.15)">
+                <span style="font-size:.75rem;color:#4f46e5;font-weight:700">📐 地图规模：</span>
+                <span style="font-size:.72rem;color:#4a4a4a;display:block;margin-top:.2rem">
+                  • Dive完整玩法（~1h）：地图约500m×500m ~ 1km×1km<br>
+                  • Dive单个切片（1~3min）：单切片约50m×50m
+                </span>
+              </div>
+              <div class="detail-ai"><span class="detail-ai-badge">L4</span> 可用 — AI 完成 60-80%，需人工调优</div>
+              <div class="detail-ai-note">🤖 AI辅助洞穴Blockout初稿 + 动线合理性检查</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-indigo-600">战斗策划</span><span class="level-badge level-L3">L3</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> Dive玩法目标 / 敌人类型定义</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 玩法规则 / 变异体AI行为(可破门/巡逻/伏击) / 战斗节奏 / 4人协作机制 / 可交互物(资源箱/终端/梯子)</div>
+              <div class="detail-ai"><span class="detail-ai-badge l2">L2</span> 初步 — AI 帮助有限，主要靠人工</div>
+              <div class="detail-ai-note">⚠️ PVE节奏感+恐怖氛围需人工调优，AI仅辅助敌人参数生成</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-indigo-600">其他类型策划（共用）</span><span class="level-badge level-L4">L4</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 玩法需求 / 系统框架</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 系统/数值/文案/运营等策划支持</div>
+              <div class="detail-ai"><span class="detail-ai-badge">L4</span> 可用 — AI 完成 60-80%</div>
+              <div class="detail-ai-note">🤖 AI辅助文档生成/数值模拟/文案多版本输出</div>
+            </div>
+          </div>
+        </div>
+        <!-- 美术线 -->
+        <div class="fade-up">
+          <div class="flex items-center mb-6">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center mr-3">
+              <i class="fas fa-palette text-cyan-400"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">美术</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-cyan-600">场景</span><span class="level-badge level-L4">L4</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 关卡布局 / 场景设定</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 洞穴/地下实验室气氛图 + 模组(钟乳石/岩壁/淹水通道/管道残骸/积水地面/实验室设备)</div>
+              <div class="detail-ai"><span class="detail-ai-badge">L4</span> 可用 — AI 完成 60-80%</div>
+              <div class="detail-ai-note">🤖 AI生成幽暗洞穴/淹水通道多方案气氛图</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-cyan-600">角色</span><span class="level-badge level-L4">L4</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 角色设定 / 敌人类型定义</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 玩家角色(潜水服/装备) + 变异体敌人概念</div>
+              <div class="detail-ai"><span class="detail-ai-badge">L4</span> 可用 — AI 完成 60-80%</div>
+              <div class="detail-ai-note">🤖 AI快速迭代细节变体(潜水服/装备/面罩)</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-cyan-600">动画</span><span class="level-badge level-L3">L3</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 角色白模+Rig / 武器模型</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> Locomotion + 战斗动作 + 交互动画</div>
+              <div class="detail-ai"><span class="detail-ai-badge l3">L3</span> 探索中 — AI给初稿，人工大改</div>
+              <div class="detail-ai-note">🤖 AI Motion生成基础走跑，战斗动画必须手调</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-cyan-600">TA（共用）</span><span class="level-badge level-L3">L3</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 视觉方向 / 渲染效果需求</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> Wetness Shader / 体积雾 / 水下焦散Caustics / 体积光God Rays / 水下色调后处理 / 镜头水珠</div>
+              <div class="detail-ai"><span class="detail-ai-badge l3">L3</span> 探索中 — AI给初稿，人工大改</div>
+              <div class="detail-ai-note">🤖 AI辅助写Shader代码，渲染架构需人工设计</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-cyan-600">特效（共用）</span><span class="level-badge level-L3">L3</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 场景氛围需求 / 战斗表现需求</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 水下气泡 / 灰尘悬浮粒子 / 孢子 / 雾中光斑 / 战斗VFX / 环境粒子</div>
+              <div class="detail-ai"><span class="detail-ai-badge l3">L3</span> 探索中 — AI给初稿，人工大改</div>
+              <div class="detail-ai-note">🤖 AI辅助粒子参数生成，核心表现需手调</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-cyan-600">原画（共用）</span><span class="level-badge level-L4">L4</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 世界观 / 风格定义</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 概念图 + 气氛图 + 视觉风格指南</div>
+              <div class="detail-ai"><span class="detail-ai-badge">L4</span> 可用 — AI 完成 60-80%</div>
+              <div class="detail-ai-note">🤖 MJ/SD秒出10+方案，人工筛选精修</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-cyan-600">3D（共用）</span><span class="level-badge level-L3">L3</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 概念图定稿 / 模型规格</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 3D模型 + 拓扑 + UV + 贴图</div>
+              <div class="detail-ai"><span class="detail-ai-badge l3">L3</span> 探索中 — AI给初稿，人工大改</div>
+              <div class="detail-ai-note">🤖 AI 3D初稿可参考，精度不够需人工精修</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-cyan-600">2D（共用）</span><span class="level-badge level-L4">L4</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> UI设计稿 / 贴图需求</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> UI素材 + 贴图 + 图标 + 2D动效</div>
+              <div class="detail-ai"><span class="detail-ai-badge">L4</span> 可用 — AI 完成 60-80%</div>
+              <div class="detail-ai-note">🤖 AI快速生成UI素材/图标变体</div>
+            </div>
+          </div>
+        </div>
+        <!-- 程序线 -->
+        <div class="fade-up">
+          <div class="flex items-center mb-6">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center mr-3">
+              <i class="fas fa-code text-amber-400"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">程序</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-amber-600">玩法</span><span class="level-badge level-L4">L4</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 系统设计 / Dive玩法规则</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> Dive核心逻辑(4人协作/战斗/交互/机关)</div>
+              <div class="detail-ai"><span class="detail-ai-badge">L4</span> 可用 — AI 完成 60-80%</div>
+              <div class="detail-ai-note">🤖 Vibe Coding生成60-70% Gameplay代码</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-amber-600">角色3C</span><span class="level-badge level-L3">L3</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 角色设计 / 操控手感目标（Camera/Character/Controller）</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 移动+战斗+技能操控手感</div>
+              <div class="detail-ai"><span class="detail-ai-badge l3">L3</span> 探索中 — AI给初稿，人工大改</div>
+              <div class="detail-ai-note">🤖 AI辅助弹道算法，打击反馈调参需人工</div>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-header"><span class="detail-role text-amber-600">关卡/系统</span><span class="level-badge level-L4">L4</span></div>
+              <div class="detail-row"><span class="detail-label in">IN:</span> 关卡设计 / 系统架构需求</div>
+              <div class="detail-row"><span class="detail-label out">OUT:</span> 场景管理 + 资源加载 + 网络 + 匹配 + 物理 + 寻路</div>
+              <div class="detail-ai"><span class="detail-ai-badge">L4</span> 可用 — AI 完成 60-80%</div>
+              <div class="detail-ai-note">🤖 AI辅助场景Streaming逻辑 + 匹配系统代码生成</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strategy Section -->
+  <section id="strategy" class="py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/20 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-chess mr-2"></i>EXECUTION STRATEGY</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-4">1+1+1 落地执行策略</h2>
+        <p class="text-gray-600 mt-3 max-w-xl mx-auto">明确三方协作边界，确保独立承接的平滑过渡</p>
+      </div>
+      <!-- 3 Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+        <div class="strategy-card fade-up" data-delay="0">
+          <div class="strategy-card-header bg-gradient-to-r from-red-500/20 to-orange-500/20">
+            <div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center">
+              <i class="fas fa-building text-red-400 text-xl"></i>
+            </div>
+            <h4 class="text-gray-900 font-bold mt-4">Ten Chamber</h4>
+            <p class="text-gray-600 text-sm mt-1">合作方职责 + 共用人力支持</p>
+          </div>
+          <div class="strategy-card-body">
+            <ul class="space-y-3">
+              <li class="strategy-item"><i class="fas fa-cube text-red-400 mr-2"></i><span>基础资产提供</span></li>
+              <li class="strategy-item"><i class="fas fa-plug text-red-400 mr-2"></i><span>核心引擎接口支持</span></li>
+              <li class="strategy-item"><i class="fas fa-shield-check text-red-400 mr-2"></i><span>最终品质把控</span></li>
+            </ul>
+            <div class="mt-4 pt-3 border-t border-gray-200">
+              <p class="text-gray-700 text-xs font-bold mb-2">共用人力支持（Ten Chamber提供）：</p>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-0.5 rounded text-xs bg-gray-100 border border-gray-200 text-gray-700">TA</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-gray-100 border border-gray-200 text-gray-700">特效</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-gray-100 border border-gray-200 text-gray-700">原画</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-gray-100 border border-gray-200 text-gray-700">3D</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-gray-100 border border-gray-200 text-gray-700">2D</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-gray-100 border border-gray-200 text-gray-700">其他类型策划</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="strategy-card fade-up" data-delay="0.1">
+          <div class="strategy-card-header bg-gradient-to-r from-indigo-500/20 to-purple-500/20">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center">
+              <i class="fas fa-rocket text-indigo-400 text-xl"></i>
+            </div>
+            <h4 class="text-gray-900 font-bold mt-4">我方团队 (Shark)</h4>
+            <p class="text-gray-600 text-sm mt-1">核心研发</p>
+          </div>
+          <div class="strategy-card-body">
+            <ul class="space-y-3">
+              <li class="strategy-item"><i class="fas fa-gamepad text-indigo-400 mr-2"></i><span>Dive玩法研发</span></li>
+              <li class="strategy-item"><i class="fas fa-map text-indigo-400 mr-2"></i><span>关卡设计</span></li>
+              <li class="strategy-item"><i class="fas fa-film text-indigo-400 mr-2"></i><span>内容生产</span></li>
+              <li class="strategy-item"><i class="fas fa-server text-indigo-400 mr-2"></i><span>底层支撑</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="strategy-card fade-up" data-delay="0.2">
+          <div class="strategy-card-header bg-gradient-to-r from-cyan-500/20 to-teal-500/20">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+              <i class="fas fa-handshake text-cyan-400 text-xl"></i>
+            </div>
+            <h4 class="text-gray-900 font-bold mt-4">协作边界</h4>
+            <p class="text-gray-600 text-sm mt-1">交付与对齐</p>
+          </div>
+          <div class="strategy-card-body">
+            <ul class="space-y-3">
+              <li class="strategy-item"><i class="fas fa-list-check text-cyan-400 mr-2"></i><span>交付物清单</span></li>
+              <li class="strategy-item"><i class="fas fa-clock text-cyan-400 mr-2"></i><span>时间表对齐</span></li>
+              <li class="strategy-item"><i class="fas fa-code-branch text-cyan-400 mr-2"></i><span>研发管线不重叠</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Additional Info -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        <div class="info-card fade-up">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-plane-departure text-indigo-400 text-xl mr-3"></i>
+            <h4 class="text-gray-900 font-bold">驻场策略</h4>
+          </div>
+          <p class="text-gray-700 text-sm leading-relaxed">荷兰团队 (Shark) 主导研发，派遣核心成员 on-site 驻场至 Ten Chamber，实现近距离沟通与快速迭代。</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-gray-200/50 text-gray-700 text-xs">🇳🇱 荷兰驻场</span>
+            <span class="px-3 py-1 rounded-full bg-gray-200/50 text-gray-700 text-xs">核心成员 on-site</span>
+            <span class="px-3 py-1 rounded-full bg-gray-200/50 text-gray-700 text-xs">近距离协作</span>
+          </div>
+        </div>
+        <div class="info-card fade-up">
+          <div class="flex items-center mb-4">
+            <i class="fas fa-microchip text-cyan-400 text-xl mr-3"></i>
+            <h4 class="text-gray-900 font-bold">AI提效方向（Dive目标）</h4>
+          </div>
+          <p class="text-gray-700 text-sm leading-relaxed">目标是1~3分钟加入AI生产管线的Dive玩法切片，AI在以下方面提效与辅助生成：</p>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex items-start space-x-2">
+              <i class="fas fa-map text-indigo-500 mt-0.5"></i>
+              <span class="text-gray-700 text-sm"><strong>关卡生成</strong>：PCG程序化地形/Blockout，AI快速生成白盒关卡变体</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <i class="fas fa-code text-indigo-500 mt-0.5"></i>
+              <span class="text-gray-700 text-sm"><strong>玩法代码</strong>：Vibe Coding 60-70%逻辑代码，AI行为树参数生成</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <i class="fas fa-palette text-cyan-500 mt-0.5"></i>
+              <span class="text-gray-700 text-sm"><strong>美术资产</strong>：AI概念图迭代、材质/贴图变体生成、3D初稿参考</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <i class="fas fa-person-running text-cyan-500 mt-0.5"></i>
+              <span class="text-gray-700 text-sm"><strong>动画辅助</strong>：AI Motion基础走跑生成、中间帧补帧</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <i class="fas fa-crosshairs text-amber-500 mt-0.5"></i>
+              <span class="text-gray-700 text-sm"><strong>数值验证</strong>：蒙特卡洛模拟战斗平衡、Bot跑局热力图反馈</span>
+            </div>
+            <div class="flex items-start space-x-2">
+              <i class="fas fa-vial text-amber-500 mt-0.5"></i>
+              <span class="text-gray-700 text-sm"><strong>QA自动化</strong>：AI Bot碰撞/卡死检测、自动化测试场景生成</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Support System Section -->
+  <section id="ai-support" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-layer-group mr-2"></i>AI EMPOWERMENT</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-4">AI 赋能</h2>
+        <p class="text-gray-600 mt-3 max-w-2xl mx-auto">深度共建，专项驻场</p>
+      </div>
+      <div class="mt-12">
+        <div class="ai-level-card fade-up" data-level="3">
+          <div class="ai-level-indicator level-3-border"></div>
+          <div class="ai-level-content">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+              <div>
+                <h3 class="text-xl font-bold text-gray-900 mt-1">定制化 AI 方案</h3>
+                <p class="text-gray-600 text-sm mt-1">深度共建，专项驻场</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="ai-level-detail-card">
+                <i class="fas fa-code-branch text-purple-400 mb-2"></i>
+                <span class="text-gray-700 text-sm">研发管线深度共建：AI 资源生产、OmniAIGameFrameWork等</span>
+              </div>
+              <div class="ai-level-detail-card">
+                <i class="fas fa-brain text-purple-400 mb-2"></i>
+                <span class="text-gray-700 text-sm">定制化 AI 解决方案：联合共建垂直 AI 能力，驱动核心研发创新</span>
+              </div>
+              <div class="ai-level-detail-card">
+                <i class="fas fa-people-group text-purple-400 mb-2"></i>
+                <span class="text-gray-700 text-sm">成立敏捷开发小团队，驻场与 Studio 联合开发</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Capability Matrix Section -->
+  <section id="ai-matrix" class="py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/20 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-th mr-2"></i>AI CAPABILITY MATRIX</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-4">各岗位 AI 能力矩阵</h2>
+        <p class="text-gray-600 mt-3 max-w-2xl mx-auto">五阶段全流程对比 · 传统管线 → AI 生成 + AI 验证</p>
+      </div>
+      <!-- Matrix Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mt-10 mb-8" id="matrix-tabs">
+        <button class="matrix-tab active" data-tab="planning">
+          <i class="fas fa-pen-ruler mr-2"></i>策划
+        </button>
+        <button class="matrix-tab" data-tab="art">
+          <i class="fas fa-palette mr-2"></i>美术
+        </button>
+        <button class="matrix-tab" data-tab="dev">
+          <i class="fas fa-code mr-2"></i>程序
+        </button>
+        <button class="matrix-tab" data-tab="qa">
+          <i class="fas fa-vial mr-2"></i>QA
+        </button>
+      </div>
+      <!-- Matrix Content -->
+      <div id="matrix-content" class="fade-up">
+        <!-- Planning Matrix -->
+        <div class="matrix-panel active" data-panel="planning">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-indigo-500/15"><i class="fas fa-lightbulb text-indigo-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">Concept 生成</h4>
+              <p class="text-gray-600 text-sm mt-2">AI 生成洞穴/地下设施概念图与俯视布局、识别空洞区域/玩法瓶颈</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">Level Design Guideline</span>
+                <span class="ai-tag">空间节奏</span>
+                <span class="ai-tag">探索路线</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-indigo-500/15"><i class="fas fa-map text-indigo-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">关卡设计 AI</h4>
+              <p class="text-gray-600 text-sm mt-2">PCG + AI 生成洞穴/设施布局、基于玩法目标自动生成房间结构、AI 生成敌人行为树与 Event 原型</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">PCG</span>
+                <span class="ai-tag">房间生成</span>
+                <span class="ai-tag">敌人行为</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-indigo-500/15"><i class="fas fa-balance-scale text-indigo-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">数值平衡</h4>
+              <p class="text-gray-600 text-sm mt-2">AI Bot寻路与动线合理性验证、4人协作行为模拟、战斗节奏与难度曲线迭代</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">寻路验证</span>
+                <span class="ai-tag">行为模拟</span>
+                <span class="ai-tag">难度迭代</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Art Matrix -->
+        <div class="matrix-panel" data-panel="art">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-cyan-500/15"><i class="fas fa-image text-cyan-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">AI 绘图</h4>
+              <p class="text-gray-600 text-sm mt-2">AI 生成材质与贴图变化、视觉风格一致性验证、贴图重复/异常资产检测</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">材质生成</span>
+                <span class="ai-tag">风格一致性</span>
+                <span class="ai-tag">异常检测</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-cyan-500/15"><i class="fas fa-cube text-cyan-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">3D 生成</h4>
+              <p class="text-gray-600 text-sm mt-2">AI 生成 3D 建筑与场景结构、玩家视角体验视频自动生成、世界模型可交互试玩环境</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">3D建筑</span>
+                <span class="ai-tag">场景生成</span>
+                <span class="ai-tag">世界模型</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-cyan-500/15"><i class="fas fa-wand-magic-sparkles text-cyan-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">材质 & 环境生成</h4>
+              <p class="text-gray-600 text-sm mt-2">AI 生成植被生态分布、AI 生成环境音效与 SFX、Lighting / Vegetation / VFX 特效打磨</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">植被生态</span>
+                <span class="ai-tag">环境音效</span>
+                <span class="ai-tag">VFX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Dev Matrix -->
+        <div class="matrix-panel" data-panel="dev">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-amber-500/15"><i class="fas fa-terminal text-amber-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">代码助手</h4>
+              <p class="text-gray-600 text-sm mt-2">Gameplay 脚本自动生成、引擎层接入辅助、Dive 玩法原型快速搭建</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">脚本生成</span>
+                <span class="ai-tag">引擎接入</span>
+                <span class="ai-tag">原型搭建</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-amber-500/15"><i class="fas fa-bug text-amber-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">Bug 检测</h4>
+              <p class="text-gray-600 text-sm mt-2">AI Bot 地图检测（碰撞/卡死/漏洞）、自动化测试场景生成、回归测试覆盖</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">碰撞检测</span>
+                <span class="ai-tag">卡死漏洞</span>
+                <span class="ai-tag">回归测试</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-amber-500/15"><i class="fas fa-gauge-high text-amber-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">性能分析</h4>
+              <p class="text-gray-600 text-sm mt-2">AI 性能：FPS / 内存 / 加载风险评估、CI/CD 自动化构建与持续优化</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">FPS监控</span>
+                <span class="ai-tag">内存分析</span>
+                <span class="ai-tag">CI/CD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- QA Matrix -->
+        <div class="matrix-panel" data-panel="qa">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-green-500/15"><i class="fas fa-vector-square text-green-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">Collision 检测</h4>
+              <p class="text-gray-600 text-sm mt-2">AI Bot 自动巡逻检测碰撞体缺失、穿模、卡死点，生成热力图报告</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">碰撞体</span>
+                <span class="ai-tag">穿模检测</span>
+                <span class="ai-tag">热力图</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-green-500/15"><i class="fas fa-robot text-green-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">Bot 检测 / Profile</h4>
+              <p class="text-gray-600 text-sm mt-2">自动化 Bot 测试场景生成、AI 驱动的路径覆盖与边界测试、异常行为识别</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">Bot测试</span>
+                <span class="ai-tag">路径覆盖</span>
+                <span class="ai-tag">边界测试</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-green-500/15"><i class="fas fa-chart-area text-green-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">性能 Profile 分析</h4>
+              <p class="text-gray-600 text-sm mt-2">FPS / 内存 / 加载时间实时监控、性能瓶颈自动定位与优化建议</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">FPS</span>
+                <span class="ai-tag">内存</span>
+                <span class="ai-tag">加载风险</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-green-500/15"><i class="fas fa-user-secret text-green-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">玩家行为模拟</h4>
+              <p class="text-gray-600 text-sm mt-2">模拟不同玩家类型的游玩路径、发现非预期玩法与体验断点</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">行为模拟</span>
+                <span class="ai-tag">玩法验证</span>
+                <span class="ai-tag">体验断点</span>
+              </div>
+            </div>
+            <div class="ai-capability-card">
+              <div class="ai-cap-icon bg-green-500/15"><i class="fas fa-shield-virus text-green-400"></i></div>
+              <h4 class="text-gray-900 font-bold mt-3">AI 性能风险评估</h4>
+              <p class="text-gray-600 text-sm mt-2">预测性能风险区域、资源消耗预警、自动生成优化方案与风险报告</p>
+              <div class="mt-3 flex flex-wrap gap-1">
+                <span class="ai-tag">风险预测</span>
+                <span class="ai-tag">资源预警</span>
+                <span class="ai-tag">优化方案</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pipeline Section -->
+  <section id="pipeline" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-diagram-project mr-2"></i>FIRST PLAYABLE PIPELINE</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-4">First Playable 阶段详情</h2>
+        <p class="text-gray-600 mt-3">阶段时长 ~3个月 · AI整体占比 35%</p>
+      </div>
+      <!-- Pipeline Table -->
+      <div class="mt-12 overflow-x-auto fade-up">
+        <table class="pipeline-table w-full">
+          <thead>
+            <tr>
+              <th class="w-32">岗位</th>
+              <th>输入 (IN)</th>
+              <th>输出 (OUT)</th>
+              <th>AI工具</th>
+              <th class="w-24">AI成熟度</th>
+            </tr>
+          </thead>
+          <tbody id="pipeline-tbody"></tbody>
+        </table>
+      </div>
+      <!-- Dive Types -->
+      <div class="mt-16 fade-up">
+        <h3 class="text-xl font-bold text-gray-900 mb-6 text-center">Dive 形态 · 1~3分钟玩法切片</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="dive-type-card border-red-500/30">
+            <div class="text-red-400 text-xs font-bold uppercase tracking-wider mb-2">COMBAT</div>
+            <div class="text-gray-900 font-bold text-lg">战斗 Dive</div>
+            <div class="text-gray-600 text-sm mt-2">水下洞穴/地下实验室遭遇变异体，4人小队高压PVE战斗</div>
+          </div>
+          <div class="dive-type-card border-amber-500/30">
+            <div class="text-amber-400 text-xs font-bold uppercase tracking-wider mb-2">PARKOUR</div>
+            <div class="text-gray-900 font-bold text-lg">跑酷 Dive</div>
+            <div class="text-gray-600 text-sm mt-2">淹水密闭通道穿越、潜水节奏挑战、障碍闪避逃生</div>
+          </div>
+          <div class="dive-type-card border-cyan-500/30">
+            <div class="text-cyan-400 text-xs font-bold uppercase tracking-wider mb-2">PUZZLE</div>
+            <div class="text-gray-900 font-bold text-lg">解密 Dive</div>
+            <div class="text-gray-600 text-sm mt-2">地下设施机关解谜、团队协作开门、潜行避敌</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section id="timeline" class="py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-950/20 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-timeline mr-2"></i>TIMELINE & MILESTONES</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-4">Dives Pipeline Rollout</h2>
+        <p class="text-gray-600 mt-3">从 Studio Check-in 到管线跑通的全阶段规划</p>
+      </div>
+      <!-- Timeline Visual -->
+      <div class="mt-16" id="timeline-container"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- AI Level Legend -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto p-6 rounded-xl bg-gray-50 border border-gray-200">
+      <h4 class="text-gray-900 font-bold text-lg mb-4">🤖 AI 提效成熟度等级说明</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+        <div class="p-3 rounded-lg bg-green-50 border border-green-200">
+          <span class="font-bold text-green-700 text-sm">L5</span>
+          <p class="text-gray-700 text-xs mt-1">已成熟 — AI 几乎全自动，人只做审核</p>
+          <p class="text-green-700 text-xs font-bold mt-1">AI占比：90-100%</p>
+        </div>
+        <div class="p-3 rounded-lg bg-blue-50 border border-blue-200">
+          <span class="font-bold text-blue-700 text-sm">L4</span>
+          <p class="text-gray-700 text-xs mt-1">可用 — AI 完成 60-80%，需人工调优</p>
+          <p class="text-blue-700 text-xs font-bold mt-1">AI占比：60-80%</p>
+        </div>
+        <div class="p-3 rounded-lg bg-purple-50 border border-purple-200">
+          <span class="font-bold text-purple-700 text-sm">L3</span>
+          <p class="text-gray-700 text-xs mt-1">探索中 — AI 给参考/初稿，人工接手大改</p>
+          <p class="text-purple-700 text-xs font-bold mt-1">AI占比：30-50%</p>
+        </div>
+        <div class="p-3 rounded-lg bg-amber-50 border border-amber-200">
+          <span class="font-bold text-amber-700 text-sm">L2</span>
+          <p class="text-gray-700 text-xs mt-1">初步 — AI 帮助有限，主要靠人工</p>
+          <p class="text-amber-700 text-xs font-bold mt-1">AI占比：10-20%</p>
+        </div>
+        <div class="p-3 rounded-lg bg-red-50 border border-red-200">
+          <span class="font-bold text-red-700 text-sm">L1</span>
+          <p class="text-gray-700 text-xs mt-1">暂无 — AI 帮不上，纯人工</p>
+          <p class="text-red-700 text-xs font-bold mt-1">AI占比：0%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 border-t border-gray-100\/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-gray-500 text-sm">独立承接Dive玩法 · 落地方案文档 · 2026</p>
+      <p class="text-gray-600 text-xs mt-2">CONFIDENTIAL · 仅限内部使用</p>
+    </div>
+  </footer>
+  <!-- /FILE:index.html -->
+
+  <style>
+    /* ===== STYLE ===== */
+    /* FILE:style.css */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #ffffff;
+      color: #1a1a1a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #ffffff; }
+    ::-webkit-scrollbar-thumb { background: #e0e0e0; border-radius: 3px; }
+
+    /* Navigation */
+    .nav-glass {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .nav-link {
+      padding: 0.5rem 1rem;
+      color: #4a4a4a;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+    .nav-link:hover { color: #1a1a1a; background: rgba(99, 102, 241, 0.1); }
+    .nav-link.active { color: #6366f1; background: rgba(99, 102, 241, 0.15); }
+
+    /* Hero */
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .metric-card {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      background: rgba(240, 240, 240, 0.7);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .metric-card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(99, 102, 241, 0.15);
+    }
+    .metric-icon {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      color: rgba(100, 100, 100, 0.2);
+      font-size: 1.5rem;
+    }
+
+    /* Section Headers */
+    .section-header { text-align: center; margin-bottom: 1rem; }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.375rem 1rem;
+      border-radius: 9999px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      color: #4f46e5;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Team Cards */
+    .team-card {
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      background: rgba(245, 245, 245, 0.6);
+      border: 1px solid rgba(100, 100, 100, 0.5);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .team-card:hover {
+      background: rgba(245, 245, 245, 0.85);
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+    .team-card .level-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem 0.5rem;
+      border-radius: 0.375rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .level-L4 { background: rgba(16, 185, 129, 0.15); color: #059669; }
+    .level-L3 { background: rgba(99, 102, 241, 0.15); color: #4f46e5; }
+    .level-L2 { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+
+    /* Strategy Cards */
+    .strategy-card {
+      border-radius: 1rem;
+      overflow: hidden;
+      background: rgba(245, 245, 245, 0.5);
+      border: 1px solid rgba(100, 100, 100, 0.5);
+      transition: all 0.3s ease;
+    }
+    .strategy-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    }
+    .strategy-card-header { padding: 1.5rem; }
+    .strategy-card-body { padding: 0 1.5rem 1.5rem; }
+    .strategy-item {
+      display: flex;
+      align-items: center;
+      color: #4a4a4a;
+      font-size: 0.875rem;
+    }
+
+    /* Info Cards */
+    .info-card {
+      padding: 1.5rem;
+      border-radius: 1rem;
+      background: rgba(245, 245, 245, 0.6);
+      border: 1px solid rgba(200, 200, 200, 0.5);
+      transition: all 0.3s ease;
+    }
+    .info-card:hover {
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+
+    /* Pipeline Table */
+    .pipeline-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: rgba(245, 245, 245, 0.5);
+      border: 1px solid rgba(200, 200, 200, 0.5);
+    }
+    .pipeline-table th {
+      background: rgba(245, 245, 245, 0.85);
+      padding: 1rem;
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #6a6a6a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .pipeline-table td {
+      padding: 0.875rem 1rem;
+      font-size: 0.8125rem;
+      color: #4a4a4a;
+      border-top: 1px solid rgba(50, 50, 50, 0.3);
+    }
+    .pipeline-table tbody tr {
+      transition: background 0.2s ease;
+    }
+    .pipeline-table tbody tr:hover {
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    /* Dive Type Cards */
+    .dive-type-card {
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      background: rgba(245, 245, 245, 0.6);
+      border: 1px solid;
+      transition: all 0.3s ease;
+    }
+    .dive-type-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Timeline */
+    .timeline-phase {
+      position: relative;
+      padding: 2rem;
+      border-radius: 1rem;
+      background: rgba(245, 245, 245, 0.6);
+      border: 1px solid rgba(200, 200, 200, 0.5);
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .timeline-phase:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+    .timeline-connector {
+      position: absolute;
+      left: 50%;
+      bottom: -1.5rem;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 1.5rem;
+      background: linear-gradient(to bottom, rgba(99, 102, 241, 0.4), transparent);
+    }
+    .timeline-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid;
+      position: relative;
+    }
+    .timeline-dot::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.5;
+    }
+
+    /* Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .pipeline-table { font-size: 0.75rem; }
+      .pipeline-table th, .pipeline-table td { padding: 0.625rem 0.5rem; }
+    }
+
+    /* AI Level Cards */
+    .ai-level-card {
+      display: flex;
+      border-radius: 1rem;
+      background: rgba(245, 245, 245, 0.6);
+      border: 1px solid rgba(200, 200, 200, 0.5);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .ai-level-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+    .ai-level-indicator {
+      width: 4px;
+      flex-shrink: 0;
+    }
+    .level-3-border { background: linear-gradient(to bottom, #a855f7, #6366f1); }
+    .level-2-border { background: linear-gradient(to bottom, #f59e0b, #ef4444); }
+    .level-1-border { background: linear-gradient(to bottom, #06b6d4, #3b82f6); }
+    .ai-level-content {
+      padding: 1.5rem;
+      flex: 1;
+    }
+    .ai-level-detail-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      background: rgba(245, 245, 245, 0.6);
+      border: 1px solid rgba(50, 50, 50, 0.3);
+      transition: all 0.3s ease;
+    }
+    .ai-level-detail-card:hover {
+      background: rgba(245, 245, 245, 0.85);
+      border-color: rgba(99, 102, 241, 0.2);
+    }
+
+    /* Matrix Tabs */
+    .matrix-tab {
+      padding: 0.5rem 1.25rem;
+      border-radius: 9999px;
+      background: rgba(245, 245, 245, 0.6);
+      border: 1px solid rgba(200, 200, 200, 0.5);
+      color: #6a6a6a;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .matrix-tab:hover {
+      color: #2a2a2a;
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+    .matrix-tab.active {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.4);
+      color: #4f46e5;
+    }
+    .matrix-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .matrix-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* AI Capability Cards */
+    .ai-capability-card {
+      padding: 1.5rem;
+      border-radius: 1rem;
+      background: rgba(245, 245, 245, 0.6);
+      border: 1px solid rgba(200, 200, 200, 0.5);
+      transition: all 0.3s ease;
+    }
+    .ai-capability-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    .ai-cap-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .ai-tag {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 0.375rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      color: #4338ca;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    /* Detail Cards (IN/OUT/TOOL/AI) */
+    .detail-card {
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      background: rgba(245, 245, 245, 0.6);
+      border: 1px solid rgba(200, 200, 200, 0.5);
+      transition: all 0.3s ease;
+    }
+    .detail-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    .detail-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(200, 200, 200, 0.4);
+    }
+    .detail-role {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .detail-row {
+      font-size: 0.8rem;
+      color: #4a4a4a;
+      margin-bottom: 0.35rem;
+      line-height: 1.5;
+    }
+    .detail-label {
+      font-weight: 700;
+      margin-right: 0.25rem;
+    }
+    .detail-label.in { color: #0891b2; }
+    .detail-label.out { color: #059669; }
+    .detail-label.tool { color: #d97706; }
+    .detail-ai {
+      margin-top: 0.6rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed rgba(200, 200, 200, 0.5);
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+    .detail-ai-badge {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.25rem;
+      font-weight: 800;
+      font-size: 0.7rem;
+      background: rgba(16, 185, 129, 0.15);
+      color: #059669;
+      margin-right: 0.3rem;
+    }
+    .detail-ai-badge.l3 {
+      background: rgba(99, 102, 241, 0.15);
+      color: #4f46e5;
+    }
+    .detail-ai-badge.l2 {
+      background: rgba(245, 158, 11, 0.15);
+      color: #d97706;
+    }
+    .detail-ai-note {
+      font-size: 0.75rem;
+      color: #6d28d9;
+      margin-top: 0.3rem;
+    }
+
+    /* Strike Team Cards */
+    /* /FILE:style.css */
+  </style>
+
+  <script>
+    /* ===== DATA ===== */
+    // FILE:data.js
+    window.appData = {
+      team: {
+        planning: [
+          { name: '关卡策划', level: 'L4', desc: '负责地形布局、POI分布及流程引导', icon: 'fa-map-location-dot' },
+          { name: '战斗策划', level: 'L3', desc: '负责打击感、技能逻辑及战斗体验', icon: 'fa-crosshairs' },
+          { name: '其他类型策划（共用）', level: 'L4', desc: '系统/数值/文案/运营等策划支持', icon: 'fa-clipboard-list' }
+        ],
+        art: [
+          { name: '场景', level: 'L4', desc: '负责环境气氛图与建筑模组设计', icon: 'fa-mountain-sun' },
+          { name: '角色', level: 'L4', desc: '负责角色概念设计与三视图输出', icon: 'fa-user-pen' },
+          { name: '动画', level: 'L3', desc: '负责角色动作与动捕流程', icon: 'fa-person-running' },
+          { name: 'TA（共用）', level: 'L3', desc: '负责Shader/材质规范与资产验证管线', icon: 'fa-wand-magic-sparkles' },
+          { name: '特效（共用）', level: 'L3', desc: '负责VFX/粒子特效制作', icon: 'fa-burst' },
+          { name: '原画（共用）', level: 'L4', desc: '负责概念设计与视觉风格定义', icon: 'fa-paintbrush' },
+          { name: '3D（共用）', level: 'L3', desc: '负责3D建模与资产制作', icon: 'fa-cube' },
+          { name: '2D（共用）', level: 'L4', desc: '负责UI/贴图/2D素材制作', icon: 'fa-image' }
+        ],
+        dev: [
+          { name: '玩法', level: 'L4', desc: '负责Dive核心玩法逻辑与系统实现', icon: 'fa-gamepad' },
+          { name: '角色3C', level: 'L3', desc: '负责角色移动/战斗/技能操控手感', icon: 'fa-person-running' },
+          { name: '关卡/系统', level: 'L4', desc: '负责场景管理、资源加载、网络、匹配', icon: 'fa-map' }
+        ]
+      },
+      pipeline: [
+        { role: '策划-关卡策划', input: '游戏设计文档', output: '关卡布局/POI分布', tool: 'AI Blockout生成', level: 'L4' },
+        { role: '策划-战斗策划', input: '战斗玩法定义/敌人行为', output: 'PVE战斗节奏/敌人AI', tool: 'AI行为树参数生成', level: 'L3' },
+        { role: '策划-其他策划（共用）', input: '玩法需求/系统框架', output: '系统/数值/文案/运营支持', tool: 'LLM/Excel', level: 'L4' },
+        { role: '美术-场景', input: '关卡布局/场景设定', output: '洞穴/地下设施气氛图+模组', tool: 'Midjourney/Stable Diffusion', level: 'L4' },
+        { role: '美术-角色', input: '角色设定/敌人类型', output: '玩家角色+变异体概念', tool: 'Midjourney/Stable Diffusion', level: 'L4' },
+        { role: '美术-动画', input: '角色白模+Rig', output: 'Locomotion+战斗动作+交互动画', tool: 'AI Motion', level: 'L3' },
+        { role: '美术-TA（共用）', input: '视觉方向/渲染需求', output: 'Shader/体积雾/焦散/后处理', tool: 'AI Shader辅助', level: 'L3' },
+        { role: '美术-特效（共用）', input: '场景氛围/战斗需求', output: '水下气泡/粒子/VFX', tool: 'AI参数生成', level: 'L3' },
+        { role: '美术-原画（共用）', input: '世界观/风格定义', output: '概念图+视觉风格指南', tool: 'Midjourney/Stable Diffusion/ComfyUI', level: 'L4' },
+        { role: '美术-3D（共用）', input: '概念图定稿/模型规格', output: '3D模型+拓扑+UV+贴图', tool: 'Meshy/AI初稿', level: 'L3' },
+        { role: '美术-2D（共用）', input: 'UI设计稿/贴图需求', output: 'UI素材+贴图+图标', tool: 'Stable Diffusion/AI生成', level: 'L4' },
+        { role: '程序-玩法', input: '系统设计/Dive玩法规则', output: 'Dive核心逻辑代码', tool: 'Vibe Coding', level: 'L4' },
+        { role: '程序-角色3C', input: '角色设计/操控手感目标(Camera/Character/Controller)', output: '移动+战斗+技能操控手感', tool: 'AI辅助弹道/动作算法', level: 'L3' },
+        { role: '程序-关卡/系统', input: '关卡设计/系统架构', output: '场景管理+资源加载+网络+匹配+物理+寻路', tool: 'AI辅助Streaming/匹配', level: 'L4' }
+      ],
+      timeline: [
+        {
+          id: 'phase1',
+          title: 'PHASE 1 · Studio Check-in',
+          duration: '5月底 — 6月初',
+          color: '#6366f1',
+          items: [
+            '评估 DoW 当前进度',
+            '与 Ten Chamber 技术对齐',
+            '对齐 workflows / pipelines',
+            '确认 PCG / AI usage in production'
+          ]
+        },
+        {
+          id: 'phase2',
+          title: 'PHASE 2 · Dives 管线跑通',
+          duration: '~3个月',
+          color: '#06b6d4',
+          items: [
+            'Concept → Whitebox → Gameplay → Polish 端到端闭环',
+            'AI + PCG Dives 管线验证',
+            '可复用 Sparrow 项目同款管线',
+            'First Playable 交付'
+          ]
+        }
+      ],
+      milestones: [
+        { label: 'End of May', desc: 'Studio Check-in · DoW 进度评估', position: 0 },
+        { label: 'Early June', desc: '与 Ten Chamber 技术对齐 · workflows / PCG / AI', position: 40 },
+        { label: '~ End of August', desc: 'Dives 管线跑通 ✓', position: 100 }
+      ]
+    };
+    // /FILE:data.js
+  </script>
+
+  <script>
+    /* ===== SCRIPT ===== */
+    // FILE:team-chart.js
+    function initTeamChart() {
+      var chartDom = document.getElementById('team-chart-container');
+      if (!chartDom) return;
+      var myChart = echarts.init(chartDom, null, { renderer: 'canvas' });
+
+      var option = {
+        backgroundColor: 'transparent',
+        tooltip: {
+          trigger: 'item',
+          backgroundColor: 'rgba(18, 18, 18, 0.95)',
+          borderColor: 'rgba(99, 102, 241, 0.3)',
+          textStyle: { color: '#e2e8f0', fontSize: 12 },
+          formatter: function(params) {
+            if (params.data.desc) {
+              return '<strong>' + params.data.name + '</strong><br/>' + params.data.desc;
+            }
+            return params.data.name;
+          }
+        },
+        series: [{
+          type: 'tree',
+          data: [{
+            name: 'Dive核心团队',
+            children: [
+              {
+                name: '策划',
+                itemStyle: { color: '#6366f1', borderColor: '#6366f1' },
+                lineStyle: { color: '#6366f1' },
+                children: [
+                  { name: '关卡策划', desc: 'L4 · 地形布局与流程引导', itemStyle: { color: '#818cf8' } },
+                  { name: '战斗策划', desc: 'L3 · 打击感与战斗体验', itemStyle: { color: '#818cf8' } },
+                  { name: '其他策划（共用）', desc: 'L4 · 系统/数值/文案/运营', itemStyle: { color: '#818cf8' } }
+                ]
+              },
+              {
+                name: '美术',
+                itemStyle: { color: '#06b6d4', borderColor: '#06b6d4' },
+                lineStyle: { color: '#06b6d4' },
+                children: [
+                  { name: '场景', desc: 'L4 · 环境气氛图设计', itemStyle: { color: '#22d3ee' } },
+                  { name: '角色', desc: 'L4 · 角色概念设计', itemStyle: { color: '#22d3ee' } },
+                  { name: '动画', desc: 'L3 · 角色动作与动捕', itemStyle: { color: '#22d3ee' } },
+                  { name: 'TA（共用）', desc: 'L3 · Shader/材质/资产验证', itemStyle: { color: '#22d3ee' } },
+                  { name: '特效（共用）', desc: 'L3 · VFX/粒子特效', itemStyle: { color: '#22d3ee' } },
+                  { name: '原画（共用）', desc: 'L4 · 概念设计/视觉风格', itemStyle: { color: '#22d3ee' } },
+                  { name: '3D（共用）', desc: 'L3 · 3D建模/资产制作', itemStyle: { color: '#22d3ee' } },
+                  { name: '2D（共用）', desc: 'L4 · UI/贴图/2D素材', itemStyle: { color: '#22d3ee' } }
+                ]
+              },
+              {
+                name: '程序',
+                itemStyle: { color: '#f59e0b', borderColor: '#f59e0b' },
+                lineStyle: { color: '#f59e0b' },
+                children: [
+                  { name: '玩法', desc: 'L4 · Dive核心玩法逻辑', itemStyle: { color: '#fbbf24' } },
+                  { name: '角色3C', desc: 'L3 · 移动/战斗/技能操控', itemStyle: { color: '#fbbf24' } },
+                  { name: '关卡/系统', desc: 'L4 · 场景管理/资源加载/网络/匹配', itemStyle: { color: '#fbbf24' } }
+                ]
+              }
+            ]
+          }],
+          top: '2%',
+          left: '8%',
+          bottom: '14%',
+          right: '8%',
+          symbolSize: 12,
+          orient: 'TB',
+          label: {
+            position: 'bottom',
+            verticalAlign: 'middle',
+            align: 'center',
+            fontSize: 12,
+            color: '#1a1a1a',
+            fontWeight: 600,
+            distance: 12
+          },
+          leaves: {
+            label: {
+              position: 'bottom',
+              verticalAlign: 'middle',
+              align: 'center',
+              fontSize: 11,
+              color: '#374151',
+              distance: 10
+            }
+          },
+          lineStyle: {
+            color: '#94a3b8',
+            width: 1.5,
+            curveness: 0.5
+          },
+          itemStyle: {
+            color: '#6366f1',
+            borderColor: '#6366f1',
+            borderWidth: 2
+          },
+          emphasis: {
+            focus: 'descendant',
+            itemStyle: { borderWidth: 3 }
+          },
+          expandAndCollapse: false,
+          animationDuration: 550,
+          animationDurationUpdate: 750
+        }]
+      };
+
+      myChart.setOption(option);
+      window.addEventListener('resize', function() { myChart.resize(); });
+    }
+
+    function renderTeamCards() {
+      var data = window.appData.team;
+      var colors = { planning: 'indigo', art: 'cyan', dev: 'amber' };
+
+      Object.keys(data).forEach(function(group) {
+        var containerId = 'team-' + (group === 'planning' ? 'planning' : group === 'art' ? 'art' : 'dev') + '-cards';
+        var container = document.getElementById(containerId);
+        if (!container) return;
+
+        var html = '';
+        data[group].forEach(function(member) {
+          html += '<div class="team-card">' +
+            '<div class="flex items-center justify-between mb-3">' +
+              '<div class="flex items-center space-x-2">' +
+                '<i class="fas ' + member.icon + ' text-' + colors[group] + '-400"></i>' +
+                '<span class="text-gray-900 font-semibold text-sm">' + member.name + '</span>' +
+              '</div>' +
+              '<span class="level-badge level-' + member.level + '">' + member.level + '</span>' +
+            '</div>' +
+            '<p class="text-gray-600 text-xs leading-relaxed">' + member.desc + '</p>' +
+          '</div>';
+        });
+        container.innerHTML = html;
+      });
+    }
+    // /FILE:team-chart.js
+
+    // FILE:timeline.js
+    function initTimeline() {
+      var container = document.getElementById('timeline-container');
+      if (!container) return;
+      var data = window.appData;
+
+      // Milestone bar
+      var milestoneHtml = '<div class="relative mb-16 fade-up">' +
+        '<div class="flex items-center justify-between mb-3">' +
+          '<span class="text-xs text-gray-500 font-medium">时间线 · DIVES PIPELINE ROLLOUT</span>' +
+        '</div>' +
+        '<div class="relative h-2 bg-neutral-800 rounded-full overflow-hidden">' +
+          '<div class="absolute inset-y-0 left-0 bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full" style="width:100%"></div>' +
+        '</div>' +
+        '<div class="relative mt-4">';
+
+      data.milestones.forEach(function(ms) {
+        milestoneHtml += '<div class="absolute text-center" style="left:' + ms.position + '%; transform:translateX(-50%); width: 140px;">' +
+          '<div class="timeline-dot border-indigo-400 text-indigo-400 mx-auto mb-2"></div>' +
+          '<div class="text-gray-900 text-xs font-semibold">' + ms.label + '</div>' +
+          '<div class="text-gray-600 text-[10px] mt-0.5 leading-tight">' + ms.desc + '</div>' +
+        '</div>';
+      });
+
+      milestoneHtml += '</div></div>';
+
+      // Phase cards
+      var phaseHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-24">';
+      data.timeline.forEach(function(phase) {
+        phaseHtml += '<div class="timeline-phase fade-up">' +
+          '<div class="flex items-center justify-between mb-4">' +
+            '<div>' +
+              '<h4 class="text-gray-900 font-bold text-lg">' + phase.title + '</h4>' +
+              '<span class="text-gray-600 text-sm">' + phase.duration + '</span>' +
+            '</div>' +
+            '<div class="w-3 h-3 rounded-full" style="background:' + phase.color + '; box-shadow: 0 0 12px ' + phase.color + '50"></div>' +
+          '</div>' +
+          '<ul class="space-y-3">';
+        phase.items.forEach(function(item) {
+          phaseHtml += '<li class="flex items-start space-x-3">' +
+            '<i class="fas fa-check-circle text-xs mt-1" style="color:' + phase.color + '"></i>' +
+            '<span class="text-gray-700 text-sm">' + item + '</span>' +
+          '</li>';
+        });
+        phaseHtml += '</ul></div>';
+      });
+      phaseHtml += '</div>';
+
+      container.innerHTML = milestoneHtml + phaseHtml;
+    }
+
+    function renderPipelineTable() {
+      var tbody = document.getElementById('pipeline-tbody');
+      if (!tbody) return;
+      var data = window.appData.pipeline;
+      var levelTips = {
+        'L5': 'L5 已成熟 — AI 几乎全自动，人只做审核',
+        'L4': 'L4 可用 — AI 完成 60-80%，需人工调优',
+        'L3': 'L3 探索中 — AI 给参考/初稿，人工接手大改',
+        'L2': 'L2 初步 — AI 帮助有限，主要靠人工',
+        'L1': 'L1 暂无 — AI 帮不上，纯人工'
+      };
+
+      var html = '';
+      data.forEach(function(row) {
+        var levelClass = 'level-' + row.level;
+        var tip = levelTips[row.level] || '';
+        html += '<tr>' +
+          '<td class="font-medium text-gray-900">' + row.role + '</td>' +
+          '<td>' + row.input + '</td>' +
+          '<td class="text-green-700">' + row.output + '</td>' +
+          '<td><span class="text-cyan-700">' + row.tool + '</span></td>' +
+          '<td><span class="level-badge ' + levelClass + '" title="' + tip + '" style="cursor:help">' + row.level + '</span></td>' +
+        '</tr>';
+      });
+      tbody.innerHTML = html;
+    }
+    // /FILE:timeline.js
+
+    // FILE:ai-sections.js
+    function initAISections() {
+      // Matrix Tab Switching
+      const tabs = document.querySelectorAll('.matrix-tab');
+      const panels = document.querySelectorAll('.matrix-panel');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          
+          // Update tabs
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          
+          // Update panels
+          panels.forEach(p => {
+            p.classList.remove('active');
+            if (p.getAttribute('data-panel') === target) {
+              p.classList.add('active');
+            }
+          });
+        });
+      });
+    }
+    // /FILE:ai-sections.js
+
+    // FILE:animations.js
+    function initAnimations() {
+      // Register ScrollTrigger
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Fade-up animations with immediate check for visible elements
+      var fadeEls = document.querySelectorAll('.fade-up');
+      fadeEls.forEach(function(el, index) {
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          // Already in viewport — show immediately with stagger
+          setTimeout(function() { el.classList.add('visible'); }, index * 80);
+        } else {
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 88%',
+            onEnter: function() {
+              el.classList.add('visible');
+            }
+          });
+        }
+      });
+
+      // Counter animation
+      var counters = document.querySelectorAll('[data-count]');
+      counters.forEach(function(counter) {
+        var target = parseInt(counter.getAttribute('data-count'));
+        var suffix = counter.getAttribute('data-suffix') || '';
+
+        ScrollTrigger.create({
+          trigger: counter,
+          start: 'top 90%',
+          once: true,
+          onEnter: function() {
+            gsap.to({ val: 0 }, {
+              val: target,
+              duration: 1.5,
+              ease: 'power2.out',
+              onUpdate: function() {
+                counter.textContent = Math.round(this.targets()[0].val) + suffix;
+              }
+            });
+          }
+        });
+      });
+
+      // Nav highlight on scroll
+      var sections = document.querySelectorAll('section[id]');
+      var navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+      function updateNav() {
+        var scrollPos = window.scrollY + 100;
+        sections.forEach(function(section) {
+          var top = section.offsetTop;
+          var height = section.offsetHeight;
+          var id = section.getAttribute('id');
+          if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach(function(link) {
+              link.classList.remove('active');
+              if (link.getAttribute('data-section') === id) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateNav);
+      updateNav();
+
+      // Mobile menu toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function() {
+          mobileMenu.classList.toggle('hidden');
+        });
+        // Close menu on link click
+        mobileMenu.querySelectorAll('a').forEach(function(link) {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Smooth scroll for nav links
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          var targetId = this.getAttribute('href').substring(1);
+          var targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            window.scrollTo({
+              top: targetEl.offsetTop - 64,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    }
+    // /FILE:animations.js
+
+    // FILE:main.js
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add tooltip titles to level badges
+      var levelTips = {
+        'L5': 'L5 已成熟 — AI 几乎全自动，人只做审核',
+        'L4': 'L4 可用 — AI 完成 60-80%，需人工调优',
+        'L3': 'L3 探索中 — AI 给参考/初稿，人工接手大改',
+        'L2': 'L2 初步 — AI 帮助有限，主要靠人工',
+        'L1': 'L1 暂无 — AI 帮不上，纯人工'
+      };
+      document.querySelectorAll('.level-badge, .detail-ai-badge').forEach(function(el) {
+        var text = el.textContent.trim();
+        if (levelTips[text]) {
+          el.title = levelTips[text];
+          el.style.cursor = 'help';
+        }
+      });
+      // Render data-driven content
+      renderTeamCards();
+      renderPipelineTable();
+      initTimeline();
+      initAISections();
+
+      // Initialize charts (wait for DOM to settle)
+      setTimeout(function() {
+        initTeamChart();
+      }, 100);
+
+      // Initialize animations
+      setTimeout(function() {
+        initAnimations();
+      }, 200);
+
+      // Fallback: ensure all content is visible after 1.2s (for full-page screenshots)
+      setTimeout(function() {
+        document.querySelectorAll('.fade-up').forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }, 1200);
+    });
+    // /FILE:main.js
+  </script>
+</body>
+</html>
